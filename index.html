@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Virtual - Blog de Livros</title>
+    <link rel="icon" href="livro.png" type="image/x-icon">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="main-nav">
+        <div class="container">
+            <a class="navbar-brand text-light fw-bold" href="#">
+                <h2 class="h4 mb-0">Biblioteca Virtual</h2>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="#posts">Posts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#news">Notícias</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#catalogs">Catálogos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#add-post">Comentário</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Sobre Nós</a></li>
+                </ul>
+                <div class="d-flex">
+                    <button class="dark-mode-toggle btn btn-outline-light me-2" id="darkModeToggle" aria-label="Alternar modo escuro">🌙</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero text-white text-center py-5">
+        <img src="fundo biblioteca.jpg" alt="Prateleira de livros antigos" class="hero-image-tag">
+        
+        <div class="container">
+            <h1 class="display-3 fw-bold mt-5">Descubra Mundos Entre Páginas</h1>
+            <p class="lead fst-italic">"Um leitor vive mil vidas antes de morrer. O homem que nunca lê vive apenas uma." – George R.R. Martin</p>
+            <a href="#add-post" class="cta-button btn btn-lg mt-3">Compartilhe sua Opinião</a>
+        </div>
+    </header>
+
+    <main class="container mt-5">
+        
+        <section id="featured" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Destaques da Semana</h2>
+            <div class="row g-4" id="featuredPosts">
+                </div>
+        </section>
+
+        <section id="posts" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Opiniões de Leitores</h2>
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <select class="form-select" id="genreFilter" aria-label="Filtrar por gênero">
+                        <option value="">Todos os Gêneros</option>
+                        <option value="romance">Romance</option>
+                        <option value="ficcao_cientifica">Ficção Científica</option>
+                        <option value="fantasia">Fantasia</option>
+                        <option value="thriller">Thriller</option>
+                        <option value="infantil">Infantil</option>
+                        <option value="biografia">Biografia</option>
+                        <option value="outros">Outros</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-4 mb-2 mb-md-0">
+                    <select class="form-select" id="ratingFilter" aria-label="Filtrar por avaliação">
+                        <option value="">Todas as Avaliações</option>
+                        <option value="5">★★★★★ (5 Estrelas)</option>
+                        <option value="4">★★★★☆ (4 Estrelas)</option>
+                        <option value="3">★★★☆☆ (3 Estrelas)</option>
+                        <option value="2">★★☆☆☆ (2 Estrelas)</option>
+                        <option value="1">★☆☆☆☆ (1 Estrela)</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text" id="basic-addon1" aria-label="Ícone de busca">🔍</span>
+                        <input type="text" class="form-control" id="searchInput" placeholder="Buscar por título, autor ou opinião..." aria-label="Buscar posts">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="postsContainer">
+                </div>
+        </section>
+
+        <section id="news" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Notícias do Mundo Literário</h2>
+            <div class="row g-4">
+                
+                <div class="col-md-6">
+                    <div class="post card h-100 p-3">
+                        <h3 class="card-title h5">Grande Anúncio: Quem Venceu o Prêmio Nobel de Literatura deste Ano?</h3>
+                        <p class="text-muted"><small>Publicado em 2/12/2025</small></p>
+                        <p class="card-text">A Academia Sueca surpreendeu a todos ao premiar um poeta conhecido por sua lírica densa e temas de exílio. Conheça a trajetória do novo laureado e suas obras essenciais.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="post card h-100 p-3">
+                        <h3 class="card-title h5">O AudioBook e E-book Dominam o Mercado: Vendas Aumentam 40%</h3>
+                        <p class="text-muted"><small>Publicado em 10/12/2025</small></p>
+                        <p class="card-text">O mercado digital continua a transformar a leitura. Relatório aponta que a conveniência dos audiolivros está impulsionando um novo público, especialmente entre jovens leitores.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="post card h-100 p-3">
+                        <h3 class="card-title h5">Clássico da Literatura Brasileira Ganha Adaptação de Grande Orçamento para Streaming</h3>
+                        <p class="text-muted"><small>Publicado em 08/12/2025</small></p>
+                        <p class="card-text">Um dos romances mais aclamados do país, que aborda questões sociais profundas, está sendo transformado em uma série de alto nível. A produção promete fidelidade e modernidade.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="post card h-100 p-3">
+                        <h3 class="card-title h5">Feira Internacional do Livro de Frankfurt Estabelece Novo Recorde Global</h3>
+                        <p class="text-muted"><small>Publicado em 05/12/2025</small></p>
+                        <p class="card-text">O maior evento do mercado editorial mundial celebrou o maior número de contratos de tradução e venda de direitos autorais da sua história, sinalizando um mercado vibrante e globalizado.</p>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+        
+        <section id="catalogs" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Catálogos e Listas de Leitura</h2>
+            <div class="card p-4 shadow-sm text-center">
+                <p class="lead">Navegue pelas capas dos livros recomendados e clique para ver a sinopse!</p>
+                
+                <div id="bookCarousel" class="carousel slide" data-bs-ride="carousel">
+                    
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                        <button type="button" data-bs-target="#bookCarousel" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                    </div>
+                    
+                    <div class="carousel-inner">
+                        
+                        <div class="carousel-item active">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="capa como eu era antes de você.jpeg" class="book-cover" alt="Capa do Livro 1 -Como eu era antes de você">
+                                        <h5 class="fw-bold mt-2">Como Eu Era Antes de Você</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">Como Eu Era Antes de Você</h5>
+                                        <p class="text-center">Uma história de amor e uma história de família, mas acima de tudo é uma história sobre a coragem e o esforço necessários para retomar a vida quando tudo parece acabado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="capa fazendo meu filme.jpeg" class="book-cover" alt="Capa do Livro 2 - Fazendo meu filme">
+                                        <h5 class="fw-bold mt-2">Fazendo Meu Filme</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">Fazendo Meu Filme</h5>
+                                        <p class="text-center">O fascinante universo de uma menina cheia de expectativas, que vive a dúvida entre continuar sua rotina, com seus amigos, familiares, estudos e seu inesperado novo amor, ou se aventurar em outro país e mergulhar num mundo cheio de novas possibilidades.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="Capa O pequeno principe.jpg" class="book-cover" alt="Capa do Livro 3 - O Pequeno Príncipe">
+                                        <h5 class="fw-bold mt-2">O Pequeno Príncipe</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">O Pequeno Príncipe</h5>
+                                        <p class="text-center">O essencial é invisível aos olhos, o que significa que as coisas mais importantes da vida como amizade, amor e pureza de sentimentos devem ser vistas com o coração.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="capa quarta asa.jpeg" class="book-cover" alt="Capa do Livro 4 - Quarta Asa">
+                                        <h5 class="fw-bold mt-2">Quarta Asa</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">Quarta Asa</h5>
+                                        <p class="text-center">Violet Sorrengail, uma jovem magra e frágil, forçada pela mãe a entrar na academia militar de elite de Navarre para se tornar uma cavaleira de dragões, onde a regra é sobreviver ou morrer, lidando com treinamentos brutais, inimigos (como Xaden Riorson) e um segredo terrível do reino.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="carousel-item">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="capa divinos rivais.jpg" class="book-cover" alt="Capa do Livro 5 - Divinos Rivais">
+                                        <h5 class="fw-bold mt-2">Divinos Rivais</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">Divinos Rivais</h5>
+                                        <p class="text-center">Iris Winnow é uma jornalista de 18 anos que sonha em conquistar a vaga de colunista no jornal em que trabalha, a Gazeta de Oath. Em meio a uma guerra entre poderosos deuses ela luta para ajudar sua mãe, que sofre para superar um vício, e para encontrar o irmão, que está desaparecido em meio às trincheiras da guerra.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="flip-card-container mx-auto">
+                                <div class="flip-card">
+                                    <div class="flip-card-front">
+                                        <img src="capa A Hipotese do Amor.jpg" class="book-cover" alt="Capa do Livro 6 - A Hipotese do Amor">
+                                        <h5 class="fw-bold mt-2">A Hipotese do Amor</h5>
+                                    </div>
+                                    <div class="flip-card-back p-3 d-flex flex-column justify-content-center align-items-center">
+                                        <h5 class="fw-bold text-center">A Hipotese do Amor</h5>
+                                        <p class="text-center">É um romance que narra a história de Olive Smith, uma estudante de doutorado em biologia, que finge estar namorando o renomado e temido professor de ciência Adam Carlsen.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    
+                    <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Próximo</span>
+                    </button>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="add-post" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Adicione Sua Opinião</h2>
+            <div class="card p-4 shadow-sm" id="form-card">
+                <form id="addPostForm">
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="bookTitle" placeholder="Título do Livro" required aria-label="Título do livro">
+                    </div>
+                    <div class="mb-3">
+                        <input type="text" class="form-control" id="bookAuthor" placeholder="Autor do Livro" required aria-label="Autor do livro">
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" id="bookGenre" required aria-label="Gênero do livro">
+                            <option value="">Selecione o Gênero</option>
+                            <option value="romance">Romance</option>
+                            <option value="ficcao_cientifica">Ficção Científica</option>
+                            <option value="fantasia">Fantasia</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="infantil">Infantil</option>
+                            <option value="biografia">Biografia</option>
+                            <option value="outros">Outros</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <select class="form-select" id="rating" required aria-label="Avaliação com estrelas">
+                            <option value="">Selecione uma avaliação</option>
+                            <option value="5">★★★★★ - Gostei muito</option>
+                            <option value="4">★★★★☆ - Bom</option>
+                            <option value="3">★★★☆☆ - Razoável</option>
+                            <option value="2">★★☆☆☆ - Ruim</option>
+                            <option value="1">★☆☆☆☆ - Muito ruim</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <textarea class="form-control" id="opinion" placeholder="Sua opinião sobre o livro" rows="4" required aria-label="Opinião"></textarea>
+                    </div>
+                    <div class="mb-4">
+                        <textarea class="form-control" id="recommendations" placeholder="Recomendações de outros livros" rows="3" required aria-label="Recomendações"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 custom-submit-btn">Publicar Opinião</button>
+                    <p class="success-message text-center mt-3" id="successMsg" role="alert">Opinião publicada com sucesso! Obrigado por contribuir.</p>
+                </form>
+            </div>
+        </section>
+
+        <section id="about" class="mb-5 py-4">
+            <h2 class="text-center mb-4 pb-2 section-title">Sobre Nossa Biblioteca</h2>
+            
+            <div class="card p-4 shadow-sm mb-4" id="about-card">
+                <p>"Não há amigo tão leal quanto um livro." – Ernest Hemingway. É com esse espírito que criamos a Biblioteca Virtual, um refúgio digital para quem vê a leitura não como um passatempo, mas como uma jornada.</p>
+                <p>Acreditamos que, como disse Carlos Drummond de Andrade, "A leitura é uma fonte inesgotável de prazer, mas por incrível que pareça, a quase totalidade, não sente esta sede." Nossa missão é despertar essa sede. Aqui, cada opinião compartilhada é uma nova porta aberta, cada recomendação é um mapa para um tesouro escondido.</p>
+                <p>Somos uma comunidade de leitores que vivem mil vidas. Este espaço é seu para compartilhar suas aventuras, descobrir novos mundos e conectar-se com outras pessoas que entendem que "um livro deve ser o machado que quebra o mar gelado em nós." – Franz Kafka. Sinta-se em casa.</p>
+            </div>
+            
+            <div class="card p-4 shadow-sm feedback-card" id="feedback-card">
+                <h3 class="h5 text-center mb-3">Sua Opinião é Valiosa!</h3>
+                <p class="text-center text-muted">Ajude-nos a melhorar a Biblioteca Virtual deixando seu feedback anônimo.</p>
+                <form id="feedbackForm">
+                    <div class="mb-3">
+                        <textarea class="form-control" id="feedbackText" placeholder="Seu feedback, sugestões ou críticas construtivas..." rows="4" required aria-label="Texto do feedback"></textarea>
+                    </div>
+                    <div class="mb-3 form-check text-center">
+                        <input type="checkbox" class="form-check-input" id="feedbackAnonymous" checked>
+                        <label class="form-check-label" for="feedbackAnonymous">Enviar como Anônimo</label>
+                    </div>
+                    <button type="submit" class="btn btn-secondary w-100 custom-feedback-btn">Enviar Feedback</button>
+                    <p class="success-message-feedback text-center mt-3" id="feedbackSuccessMsg" role="alert">Feedback enviado com sucesso! Agradecemos sua contribuição.</p>
+                </form>
+            </div>
+            
+        </section>
+    </main>
+
+    <footer class="footer py-5 text-white">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-md-4 text-center text-md-start mb-3 mb-md-0">
+                    <h5 class="fw-bold">Biblioteca Virtual</h5>
+                    <p class="mb-0">&copy; 2025 Todos os direitos reservados.</p>
+                </div>
+                
+                <div class="col-md-4 text-center mb-3 mb-md-0">
+                    <h5 class="fw-bold">Fale Conosco</h5>
+                    <p class="mb-1">Email: <a href="mailto:contato@bibliotecavirtual.com" class="footer-link">contato@bibliotecavirtual.com</a></p>
+                    <p class="mb-0">Telefone: (00) 1234-5678</p>
+                </div>
+                
+                <div class="col-md-4 text-center text-md-end">
+                    <h5 class="fw-bold">Siga-nos</h5>
+                    <div class="social-icons">
+                        <a href="URL_INSTAGRAM" class="text-white mx-2 footer-social-icon" target="_blank" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-instagram" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.429a3.35 3.35 0 0 0-1.428 1.428C.222 3.269.088 3.85.048 4.703.01 5.555 0 5.827 0 8.247c0 2.417.01 2.69.048 3.542.04.853.175 1.434.429 1.945.218.508.524.965.925 1.344.401.38.858.687 1.344.906.508.254 1.089.388 1.945.429.853.038 1.125.048 3.542.048 2.417 0 2.69-.01 3.542-.048.853-.04 1.434-.175 1.945-.429.507-.218.964-.524 1.344-.954.38-.43.687-.92.906-1.428.254-.508.388-1.089.429-1.945.038-.853.048-1.125.048-3.542 0-2.417-.01-2.69-.048-3.542-.04-.853-.175-1.434-.429-1.945a3.33 3.33 0 0 0-1.344-1.258A3.35 3.35 0 0 0 13.24 1.76c-.507-.218-1.088-.352-1.945-.429C11.168.088 10.895.01 8.475.01c-2.418 0-2.69.01-3.542.048zM8 14c-3.313 0-6-2.686-6-6s2.687-6 6-6 6 2.686 6 6-2.687 6-6 6zm4.1-8.3c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9zM8 12c-2.208 0-4-1.792-4-4s1.792-4 4-4 4 1.792 4 4-1.792 4-4 4z"/></svg>
+                        </a>
+                        <a href="URL_FACEBOOK" class="text-white mx-2 footer-social-icon" target="_blank" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-facebook" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625H4.07V8.05h2.38V5.62c0-2.378 1.452-3.68 3.585-3.68.868 0 1.57.064 1.776.092v2.44h-1.437c-1.128 0-1.346.533-1.346 1.32v1.734h2.72L11.5 10.134h-2.18V16c3.15-.65 5.5-3.582 5.5-7.951z"/></svg>
+                        </a>
+                        <a href="URL_TWITTER" class="text-white mx-2 footer-social-icon" target="_blank" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-twitter-x" viewBox="0 0 16 16"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.074L2.8 15.25H.344l5.63-6.44L0 .75h5.063l3.495 4.633L12.6.75Zm-.474 13.7H14.85L5.13 2.875H3.05l9.076 11.575Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+</body>
+</html>
