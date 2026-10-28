@@ -20,8 +20,7 @@ O Biblioteca Virtual & Blog de Livros é uma aplicação web desenvolvida para c
 
 ---
 
-## Tecnologias Utilizadas
-
+##  Tecnologias Utilizadas no Desenvolvimento
 Este projeto foi construído utilizando as seguintes tecnologias:
 
 * **HTML5:** Estruturação semântica das páginas.
